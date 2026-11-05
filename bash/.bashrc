@@ -23,3 +23,14 @@ alias r="source ~/.bashrc"
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:$PATH"
 # not needed cause symlink vv
 # export PATH="$HOME/.local/bin/zen-browser/:$PATH"
+
+# Allow q for cd and quit
+# Source LF Configuration (With Error Handling)
+if [[ -f ~/.config/lf/lf.bash ]]; then
+	if ! source ~/.config/lf/lf.bash; then
+		echo "⚠️ Warning: Failed to source ~/.config/lf/lf.bash"
+	fi
+else
+	echo "⚠️ Warning: LF config file not found: ~/.config/lf/lf.bash"
+	echo "Try doing the ./install_lf"
+fi
