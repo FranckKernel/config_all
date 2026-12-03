@@ -14,6 +14,8 @@ install_ctpv() {
 		paru -S --needed --noconfirm ctpv
 	elif have brew; then
 		brew install ctpv
+	elif have port; then
+		sudo port install ctpv
 	elif have apt; then
 		sudo apt update
 		sudo apt install -y ctpv # probably not in Debian repos, falls back to the manual build

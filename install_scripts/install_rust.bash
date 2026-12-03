@@ -9,6 +9,8 @@ pkg_install() {
 		sudo pacman -S --needed --noconfirm "$@"
 	elif have dnf; then
 		sudo dnf install -y "$@"
+	elif have port; then
+		sudo port install "$@"
 	elif have brew; then
 		brew install "$@"
 	elif have zypper; then
@@ -35,6 +37,10 @@ install_rustup() {
 		export PATH="$(brew --prefix rustup)/bin:$PATH"
 		rustup-init -y || return 1
 		. "$HOME/.cargo/env"
+	elif have port; then
+		pkg_install rustup || return 1
+		rustup-init -y || return 1
+		. "$HOME/.cargo/env" # posix source = .
 	else
 		have curl || pkg_install curl || return 1
 		curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y || return 1
