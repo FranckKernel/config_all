@@ -72,6 +72,11 @@ git clone --branch desktop --depth 1 https://github.com/PoutineSyropErable/confi
 # Step 2: Move into the cloned repo
 cd ~/.config_poutine/
 
+# Step 2.5 : If you are not me, you wont have my private aconfmgr
+git submodule deinit -f -- aconfmgr
+git rm --cached -f aconfmgr
+rm -rf .git/modules/aconfmgr
+
 # Step 3: Try non-recursive submodule init/update
 git submodule init && git submodule update || echo "Non-recursive submodule update failed"
 
