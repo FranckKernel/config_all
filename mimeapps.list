@@ -23,6 +23,7 @@ application/typescript=Arduino IDE.desktop;
 text/plain=com.microsoft.VSCode.desktop;
 video/matroska=vlc.desktop;zen.desktop;
 image/svg+xml=imv.desktop;
+video/mp4=smplayer.desktop;
 
 [Default Applications]
 application/json=nvim.desktop
